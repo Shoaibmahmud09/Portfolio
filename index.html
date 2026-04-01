@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Shoaib Mahmud | Infrastructure Resilience &amp; Operations Research</title>
+<meta name="description" content="Md Shoaib Mahmud - Lecturer and Researcher in Industrial and Production Engineering at MIST, Bangladesh. Research in infrastructure resilience, operations research, and graph neural networks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy:      #1a2332;
+  --navy-mid:  #243044;
+  --slate:     #334155;
+  --steel:     #64748b;
+  --silver:    #94a3b8;
+  --cloud:     #cbd5e1;
+  --ghost:     #e2e8f0;
+  --snow:      #f1f5f9;
+  --white:     #ffffff;
+  --accent:    #2563eb;
+  --accent-l:  #3b82f6;
+  --accent-xl: #dbeafe;
+  --teal:      #0d9488;
+  --teal-l:    #5eead4;
+  --warm:      #f59e0b;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --max-w: 1100px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--slate);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent-l); }
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--accent-xl); color: var(--navy); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.nav.scrolled {
+  border-bottom-color: var(--ghost);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 0.25rem; list-style: none; }
+
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--steel);
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--navy); background: var(--snow); }
+
+.nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  width: 32px; height: 32px;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.nav-toggle span {
+  display: block; width: 22px; height: 2px; background: var(--navy);
+  border-radius: 2px; transition: var(--transition);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(165deg, var(--navy) 0%, var(--navy-mid) 55%, #1e3a5f 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -20%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20%; left: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 8rem 2rem 6rem;
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text { max-width: 640px; }
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-l);
+  margin-bottom: 1.5rem;
+}
+
+.hero-label::before {
+  content: '';
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--teal-l);
+  border-radius: 1px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--cloud);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 540px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--silver);
+}
+
+.hero-meta-item i { color: var(--accent-l); font-size: 0.8rem; }
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--accent-l); color: var(--white); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--cloud);
+  border: 1.5px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+.hero-portrait {
+  width: 260px;
+  height: 320px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-portrait-placeholder {
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 1.5rem;
+}
+
+.hero-portrait-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: block;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   SECTION COMMON
+   ============================================================ */
+.section {
+  padding: 5.5rem 2rem;
+}
+
+.section-alt { background: var(--snow); }
+
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.section-line {
+  width: 40px; height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 0.75rem;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.02rem;
+  margin-bottom: 1.25rem;
+  color: var(--slate);
+}
+
+.about-text p:first-of-type {
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.about-sidebar {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.sidebar-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ghost);
+}
+.sidebar-item:last-child { border-bottom: none; }
+
+.sidebar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+/* ============================================================
+   RESEARCH INTERESTS
+   ============================================================ */
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.interest-card {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: all var(--transition);
+}
+.interest-card:hover { border-color: var(--accent-xl); box-shadow: 0 4px 16px rgba(37,99,235,0.06); transform: translateY(-2px); }
+
+.interest-icon {
+  width: 40px; height: 40px;
+  background: var(--accent-xl);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.interest-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.interest-card p {
+  font-size: 0.83rem;
+  color: var(--steel);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   RISE LAB
+   ============================================================ */
+.lab-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-radius: 16px;
+  padding: 3rem;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.lab-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.lab-header {
+  display: flex;
+  align-items: start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative; z-index: 1;
+}
+
+.lab-icon {
+  width: 52px; height: 52px;
+  background: rgba(37,99,235,0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--accent-l);
+  flex-shrink: 0;
+}
+
+.lab-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.lab-supervisor {
+  font-size: 0.88rem;
+  color: var(--cloud);
+}
+
+.lab-desc {
+  font-size: 0.95rem;
+  color: var(--cloud);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  max-width: 800px;
+  position: relative; z-index: 1;
+}
+
+.lab-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  position: relative; z-index: 1;
+}
+
+.lab-project {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.lab-project-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.tag-review { background: rgba(245,158,11,0.2); color: #fbbf24; }
+.tag-published { background: rgba(16,185,129,0.2); color: #34d399; }
+.tag-prep { background: rgba(139,92,246,0.2); color: #a78bfa; }
+
+.lab-project h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.lab-project p {
+  font-size: 0.8rem;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+.lab-project .journal {
+  font-size: 0.75rem;
+  color: var(--teal-l);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   PUBLICATIONS
+   ============================================================ */
+.pub-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.pub-stat {
+  text-align: center;
+  padding: 1.25rem 2rem;
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+  min-width: 120px;
+}
+
+.pub-stat-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.pub-stat-label {
+  font-size: 0.75rem;
+  color: var(--steel);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.pub-category {
+  margin-bottom: 2.5rem;
+}
+
+.pub-category-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ghost);
+}
+
+.pub-item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ghost);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.pub-item:last-child { border-bottom: none; }
+
+.pub-number {
+  width: 28px; height: 28px;
+  background: var(--snow);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--steel);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.pub-info h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+  margin-bottom: 0.3rem;
+}
+
+.pub-authors {
+  font-size: 0.8rem;
+  color: var(--steel);
+  margin-bottom: 0.2rem;
+}
+
+.pub-authors strong { color: var(--navy); font-weight: 600; }
+
+.pub-venue {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.pub-status {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.status-review { background: #fef3c7; color: #92400e; }
+.status-prep { background: #ede9fe; color: #5b21b6; }
+
+/* ============================================================
+   EDUCATION
+   ============================================================ */
+.edu-card {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+}
+
+.edu-icon {
+  width: 48px; height: 48px;
+  background: var(--accent-xl);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.edu-degree {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+
+.edu-school {
+  font-size: 0.92rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.edu-date {
+  font-size: 0.82rem;
+  color: var(--steel);
+  margin-bottom: 0.75rem;
+}
+
+.edu-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  background: var(--snow);
+  border-radius: 6px;
+  color: var(--slate);
+}
+
+.edu-badge i { font-size: 0.7rem; color: var(--accent); }
+
+.thesis-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--snow);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.thesis-box h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.thesis-box p {
+  font-size: 0.82rem;
+  color: var(--steel);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   TEACHING
+   ============================================================ */
+.teaching-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.teaching-card {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.teaching-card h3 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+}
+
+.course-list {
+  list-style: none;
+}
+
+.course-list li {
+  font-size: 0.83rem;
+  color: var(--slate);
+  padding: 0.35rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.course-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 5px; height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-group {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.skill-group h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ghost);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.65rem;
+  background: var(--snow);
+  border-radius: 6px;
+  color: var(--slate);
+  transition: all var(--transition);
+}
+
+.skill-tag:hover { background: var(--accent-xl); color: var(--accent); }
+
+/* ============================================================
+   AWARDS
+   ============================================================ */
+.awards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.award-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+}
+
+.award-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.award-card h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+
+.award-card .award-date {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.award-card p {
+  font-size: 0.82rem;
+  color: var(--steel);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   CV SECTION
+   ============================================================ */
+.cv-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  color: var(--white);
+}
+
+.cv-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cv-banner p {
+  font-size: 0.92rem;
+  color: var(--cloud);
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.contact-text h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+}
+
+.contact-text p {
+  font-size: 0.95rem;
+  color: var(--steel);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  align-items: center;
+}
+
+.contact-item-icon {
+  width: 42px; height: 42px;
+  background: var(--accent-xl);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.contact-item-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--steel);
+}
+
+.contact-item-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.social-link {
+  width: 42px; height: 42px;
+  border: 1px solid var(--ghost);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--steel);
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+.social-link:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--ghost);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  font-family: var(--font-sans);
+  border: 1px solid var(--ghost);
+  border-radius: 8px;
+  color: var(--navy);
+  background: var(--snow);
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--white);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--navy);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.82rem;
+  color: var(--silver);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-portrait { display: none; }
+  .about-content { grid-template-columns: 1fr; }
+  .about-sidebar { order: -1; }
+  .teaching-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--ghost);
+    flex-direction: column;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: flex; }
+  .section { padding: 3.5rem 1.25rem; }
+  .hero-inner { padding: 7rem 1.25rem 4rem; }
+  .lab-card { padding: 2rem; }
+  .lab-projects { grid-template-columns: 1fr; }
+  .pub-stats { gap: 1rem; }
+  .pub-stat { flex: 1; min-width: 80px; padding: 1rem; }
+  .pub-item { grid-template-columns: 1fr; }
+  .pub-number { display: none; }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Shoaib <span>Mahmud</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#lab">RISE Lab</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label">Aspiring PhD Candidate</div>
+      <h1>Md Shoaib Mahmud</h1>
+      <p class="hero-subtitle">
+        Lecturer and researcher in Industrial and Production Engineering, working at the intersection of operations research, graph neural networks, and infrastructure resilience. Seeking fully funded PhD opportunities.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <i class="fas fa-building-columns"></i>
+          <span>MIST, Bangladesh</span>
+        </div>
+        <div class="hero-meta-item">
+          <i class="fas fa-flask"></i>
+          <span>RISE Lab Researcher</span>
+        </div>
+        <div class="hero-meta-item">
+          <i class="fas fa-file-lines"></i>
+          <span>10+ Research Papers</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#publications" class="btn btn-primary"><i class="fas fa-book"></i> View Research</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <div class="hero-portrait-placeholder">
+        <i class="fas fa-user"></i>
+        <!-- Replace with: <img src="your-photo.jpg" alt="Md Shoaib Mahmud" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"> -->
+        Your photo here
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Introduction</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p>I am a Lecturer in the Department of Industrial and Production Engineering at the Military Institute of Science and Technology (MIST) in Dhaka, Bangladesh, where I also completed my undergraduate degree, graduating ranked 4th in my class with a CGPA of 3.77 out of 4.00.</p>
+        <p>My research focuses on building computational tools that help infrastructure systems withstand and recover from natural disasters. I work primarily with mathematical optimization and graph neural networks, applying them to problems in transportation network vulnerability, disaster response logistics, and power grid restoration. Most of this work has been carried out through the RISE Lab under the supervision of Dr. Himadri Sen Gupta.</p>
+        <p>Alongside research, I teach courses in modeling and simulation, operations research, numerical analysis, and ergonomics. I also mentor undergraduate students on thesis projects and career development.</p>
+        <p>I am currently seeking fully funded PhD positions where I can deepen my work in infrastructure resilience, optimization under uncertainty, and AI-assisted decision support for disaster-affected communities.</p>
+      </div>
+      <div class="about-sidebar">
+        <div class="sidebar-item">
+          <div class="sidebar-label">Position</div>
+          <div class="sidebar-value">Lecturer, IPE</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Institution</div>
+          <div class="sidebar-value">MIST, Bangladesh</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Research Lab</div>
+          <div class="sidebar-value">RISE Lab</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Degree</div>
+          <div class="sidebar-value">B.Sc. in IPE (3.77/4.00)</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Seeking</div>
+          <div class="sidebar-value">Fully Funded PhD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESEARCH INTERESTS
+     ============================================================ -->
+<section class="section section-alt" id="research">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">What I Work On</div>
+      <h2 class="section-title">Research Focus</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="interests-grid">
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-bridge"></i></div>
+        <h3>Infrastructure Resilience</h3>
+        <p>Assessing vulnerability and optimizing recovery of transportation networks, power grids, and urban infrastructure following natural disasters.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-brain"></i></div>
+        <h3>Graph Neural Networks</h3>
+        <p>Applying GNNs to capture network topology for seismic vulnerability assessment and retrofit prioritization of infrastructure systems.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Prescriptive Analytics</h3>
+        <p>Developing pipelines that go beyond risk prediction to generate actionable response strategies for urban flood and disaster scenarios.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-code-branch"></i></div>
+        <h3>Operations Research</h3>
+        <p>Mixed-integer programming and robust optimization for supply chain design, logistics network planning, and resource allocation.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-truck-medical"></i></div>
+        <h3>Humanitarian Logistics</h3>
+        <p>Equity-aware dispatch and resource allocation models for post-disaster emergency response and community recovery.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-rotate"></i></div>
+        <h3>Supply Chain Resilience</h3>
+        <p>Reverse logistics network design and optimization for semiconductor supply chains facing disruption and shortage.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-diagram-project"></i></div>
+        <h3>Network Optimization</h3>
+        <p>Modeling and solving network-level decision problems for transportation, logistics, and infrastructure systems using mathematical programming.</p>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon"><i class="fas fa-square-root-variable"></i></div>
+        <h3>Mixed-Integer Programming</h3>
+        <p>Formulating and solving large-scale combinatorial optimization problems using MILP and IBM ILOG CPLEX for real-world engineering applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RISE LAB
+     ============================================================ -->
+<section class="section" id="lab">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Research Group</div>
+      <h2 class="section-title">RISE Lab</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="lab-card">
+      <div class="lab-header">
+        <div class="lab-icon"><i class="fas fa-microscope"></i></div>
+        <div>
+          <div class="lab-title">RISE Lab - Research in Infrastructure Systems Engineering</div>
+          <div class="lab-supervisor">Under the supervision of Dr. Himadri Sen Gupta</div>
+        </div>
+      </div>
+      <p class="lab-desc">
+        Most of my research has been conducted through the RISE Lab, where I work on computational approaches to infrastructure resilience and disaster response. Our work spans seismic vulnerability of transportation networks, flash flood response optimization, equitable post-earthquake resource allocation, and power grid restoration. The lab's focus is on producing research that moves from risk assessment to actionable decision support.
+      </p>
+      <div class="lab-projects">
+        <div class="lab-project">
+          <div class="lab-project-tag tag-review">Under Review</div>
+          <h4>GNN-Based Seismic Vulnerability Assessment</h4>
+          <p>A graph neural network framework for evaluating transportation network vulnerability to earthquakes and prioritizing retrofit interventions.</p>
+          <div class="journal">Reliability Engineering &amp; System Safety</div>
+        </div>
+        <div class="lab-project">
+          <div class="lab-project-tag tag-review">Under Review</div>
+          <h4>Prescriptive Analytics for Urban Flash Floods</h4>
+          <p>A pipeline that converts calibrated flood risk into actionable response strategies for urban emergency managers.</p>
+          <div class="journal">Resilient Cities and Structures</div>
+        </div>
+        <div class="lab-project">
+          <div class="lab-project-tag tag-review">Under Review</div>
+          <h4>Equity-Aware Ambulance Dispatch</h4>
+          <p>Post-earthquake ambulance routing and allocation with explicit equity constraints to address disparities in emergency access.</p>
+          <div class="journal">Safety Science</div>
+        </div>
+        <div class="lab-project">
+          <div class="lab-project-tag tag-prep">In Preparation</div>
+          <h4>Post-Tornado Power Grid Restoration</h4>
+          <p>Two-stage robust optimization with ML-informed vulnerability estimates for sequencing power grid restoration decisions under uncertainty.</p>
+          <div class="journal">Reliability Engineering &amp; System Safety</div>
+        </div>
+        <div class="lab-project">
+          <div class="lab-project-tag tag-published">Published</div>
+          <h4>Cost of Delay in Floodplain Property Buyouts</h4>
+          <p>Quantifying how timing affects outcomes in community-level disaster mitigation through property acquisition programs.</p>
+          <div class="journal">Sustainability, 18(6), 2675 (2026)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PUBLICATIONS
+     ============================================================ -->
+<section class="section section-alt" id="publications">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Scholarly Output</div>
+      <h2 class="section-title">Publications</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="pub-stats">
+      <div class="pub-stat">
+        <div class="pub-stat-num">1</div>
+        <div class="pub-stat-label">Journal Article</div>
+      </div>
+      <div class="pub-stat">
+        <div class="pub-stat-num">3</div>
+        <div class="pub-stat-label">Conference Papers</div>
+      </div>
+      <div class="pub-stat">
+        <div class="pub-stat-num">7</div>
+        <div class="pub-stat-label">Under Review</div>
+      </div>
+      <div class="pub-stat">
+        <div class="pub-stat-num">2</div>
+        <div class="pub-stat-label">In Preparation</div>
+      </div>
+    </div>
+
+    <!-- Journal Articles -->
+    <div class="pub-category">
+      <div class="pub-category-title">Published Journal Articles</div>
+      <div class="pub-item">
+        <div class="pub-number">J1</div>
+        <div class="pub-info">
+          <h4>Quantifying the cost of delay in floodplain property buyouts</h4>
+          <p class="pub-authors">Zaman, T. A. B., <strong>Mahmud, M. S.</strong>, Gupta, H. S., Harati, M., &amp; van de Lindt, J. W. (2026)</p>
+          <p class="pub-venue">Sustainability, 18(6), 2675</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conference Proceedings -->
+    <div class="pub-category">
+      <div class="pub-category-title">Published Conference Proceedings</div>
+      <div class="pub-item">
+        <div class="pub-number">C1</div>
+        <div class="pub-info">
+          <h4>A comparative analysis of assignment problem</h4>
+          <p class="pub-authors">Alam, S. T., Sagor, E., Ahmed, T., Haque, T., <strong>Mahmud, M. S.</strong>, Ibrahim, S., Shahjahan, O., &amp; Rubaet, M. (2023)</p>
+          <p class="pub-venue">Big Data Innovation for Sustainable Cognitive Computing, Springer Nature</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">C2</div>
+        <div class="pub-info">
+          <h4>Assessment of assignment problem using Hungarian method</h4>
+          <p class="pub-authors">Alam, S. T., Sagor, E., Ahmed, T., Haque, T., <strong>Mahmud, M. S.</strong>, Ibrahim, S., &amp; Rubaet, M. (2022)</p>
+          <p class="pub-venue">1st Australian Conference on Industrial Engineering and Operations Management, Sydney</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">C3</div>
+        <div class="pub-info">
+          <h4>A comparative analysis of balanced transportation problems</h4>
+          <p class="pub-authors">Alam, S. T., Sagor, E., Ahmed, T., Haque, T., &amp; <strong>Mahmud, M. S.</strong> (2022)</p>
+          <p class="pub-venue">ICMEAS 2022, MIST, Dhaka, Bangladesh</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manuscripts Under Review -->
+    <div class="pub-category">
+      <div class="pub-category-title">Manuscripts Under Review</div>
+      <div class="pub-item">
+        <div class="pub-number">R1</div>
+        <div class="pub-info">
+          <h4>Graph Neural Networks for Seismic Vulnerability Assessment and Retrofit Prioritization of Transportation Networks</h4>
+          <p class="pub-authors"><strong>Mahmud, M. S.</strong>, Ikbal, M. N., Gupta, H. S., Sanderson, D., &amp; Biswas, S. (2025)</p>
+          <p class="pub-venue">Reliability Engineering &amp; System Safety <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R2</div>
+        <div class="pub-info">
+          <h4>From calibrated risk to actionable response: A prescriptive analytics pipeline for urban flash floods</h4>
+          <p class="pub-authors">Gupta, H. S., <strong>Mahmud, M. S.</strong>, &amp; Gupta, A. (2025)</p>
+          <p class="pub-venue">Resilient Cities and Structures <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R3</div>
+        <div class="pub-info">
+          <h4>Equity-aware ambulance dispatch after earthquakes</h4>
+          <p class="pub-authors">Gupta, H. S., Saad, S. I., <strong>Mahmud, M. S.</strong>, &amp; Biswas, S. (2025)</p>
+          <p class="pub-venue">Safety Science <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R4</div>
+        <div class="pub-info">
+          <h4>Profit-oriented pricing combinations using RSM-ANN</h4>
+          <p class="pub-authors">Alam, S. T., Ahmed, T., Haque, T., <strong>Mahmud, M. S.</strong>, &amp; Kaisar, T. I. (2024)</p>
+          <p class="pub-venue">Discover Applied Sciences <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R5</div>
+        <div class="pub-info">
+          <h4>Reducing Delivery Time in Electric VRPs through Adaptive Partial Recharging</h4>
+          <p class="pub-authors">Saad, S. I., <strong>Mahmud, M. S.</strong>, Tani, T. I., Ishrak, A. M., Mumtaj, S., &amp; Tinni, T. I. (2025)</p>
+          <p class="pub-venue">4th International Conference on Innovations in Data Analytics, Kolkata <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R6</div>
+        <div class="pub-info">
+          <h4>The systematic design and manufacturing of 'Mr. Money Manager'</h4>
+          <p class="pub-authors">Rubaet, M., <strong>Mahmud, M. S.</strong>, Mukit, M. U. A., et al. (2025)</p>
+          <p class="pub-venue">8th IEOM Bangladesh International Conference, Dhaka <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">R7</div>
+        <div class="pub-info">
+          <h4>Optimizing Canteen Service Operations Through Dynamic Staffing: A Queueing Theory Application</h4>
+          <p class="pub-authors">Debnath, A., &amp; <strong>Mahmud, M. S.</strong> (2025)</p>
+          <p class="pub-venue">8th IEOM Bangladesh International Conference, Dhaka <span class="pub-status status-review">Under Review</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Preparation -->
+    <div class="pub-category">
+      <div class="pub-category-title">Manuscripts in Preparation</div>
+      <div class="pub-item">
+        <div class="pub-number">P1</div>
+        <div class="pub-info">
+          <h4>Reverse logistics network design for semiconductor supply chain: An optimization approach</h4>
+          <p class="pub-authors"><strong>Mahmud, M. S.</strong>, Haque, T., &amp; Ahmed, T. (2025)</p>
+          <p class="pub-venue">Brazilian Journal of Operations and Production Management <span class="pub-status status-prep">In Preparation</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-number">P2</div>
+        <div class="pub-info">
+          <h4>Post-tornado power grid restoration: Two-stage robust optimization with ML-informed vulnerability</h4>
+          <p class="pub-authors"><strong>Mahmud, M. S.</strong>, Sen Gupta, H., &amp; Wang, W. (2026)</p>
+          <p class="pub-venue">Reliability Engineering &amp; System Safety <span class="pub-status status-prep">In Preparation</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION
+     ============================================================ -->
+<section class="section" id="education">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <div class="edu-degree">B.Sc. in Industrial and Production Engineering</div>
+        <div class="edu-school">Military Institute of Science and Technology (MIST), Dhaka, Bangladesh</div>
+        <div class="edu-date">February 2020 - April 2024</div>
+        <div class="edu-highlights">
+          <span class="edu-badge"><i class="fas fa-star"></i> CGPA: 3.77 / 4.00</span>
+          <span class="edu-badge"><i class="fas fa-ranking-star"></i> Ranked 4th / 51</span>
+          <span class="edu-badge"><i class="fas fa-award"></i> Dean's List Honoree</span>
+          <span class="edu-badge"><i class="fas fa-medal"></i> Merit Scholarship</span>
+        </div>
+        <div class="thesis-box">
+          <h4>Thesis: Reverse Logistics Network Design for Semiconductor Supply Chain</h4>
+          <p>Developed a mixed-integer linear program (MILP) integrating forward and reverse logistics to mitigate semiconductor chip shortages. Formulated and solved using IBM ILOG CPLEX. Designed a quick-response reverse logistics network to recover, test, and redeploy functional chips, reducing new facility requirements and shortening delivery lead times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEACHING
+     ============================================================ -->
+<section class="section section-alt" id="teaching">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Academic Instruction</div>
+      <h2 class="section-title">Teaching</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="font-size:0.95rem;color:var(--slate);margin-bottom:2rem;max-width:700px;">
+      As a Lecturer at MIST (November 2024 to present), I teach both theory and laboratory courses in the Department of Industrial and Production Engineering. I also mentor students on undergraduate theses and class projects.
+    </p>
+    <div class="teaching-grid">
+      <div class="teaching-card">
+        <h3>Theory Courses</h3>
+        <ul class="course-list">
+          <li>IPE 419 - Modeling and Simulation</li>
+          <li>IPE 306 - Operations Research</li>
+          <li>MATH 215 - Numerical Analysis</li>
+          <li>IPE 317 - Ergonomics and Safety Management</li>
+          <li>IPE 107 - Engineering Economy</li>
+          <li>IPE 101 - Introduction to IPE</li>
+        </ul>
+      </div>
+      <div class="teaching-card">
+        <h3>Laboratory / Sessional Courses</h3>
+        <ul class="course-list">
+          <li>IPE 306 - Operations Research Sessional</li>
+          <li>IPE 206 - Probability and Statistics Sessional</li>
+          <li>IPE 200 - Engineering Graphics and CAD Sessional</li>
+          <li>IPE 318 - Ergonomics and Safety Sessional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section class="section" id="skills">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Technical Toolkit</div>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Optimization</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">IBM ILOG CPLEX</span>
+          <span class="skill-tag">MILP Formulation</span>
+          <span class="skill-tag">Robust Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Machine Learning</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Graph Neural Networks</span>
+          <span class="skill-tag">Predictive Modeling</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Simulation &amp; Statistics</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Arena</span>
+          <span class="skill-tag">Minitab</span>
+          <span class="skill-tag">SPSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>CAD &amp; Design</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">SOLIDWORKS</span>
+          <span class="skill-tag">CATIA</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Productivity</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Power BI</span>
+          <span class="skill-tag">Microsoft Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AWARDS
+     ============================================================ -->
+<section class="section section-alt" id="awards">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-title">Awards &amp; Honors</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon"><i class="fas fa-trophy"></i></div>
+        <div>
+          <h3>Dean's List of Honor</h3>
+          <div class="award-date">2020 - 2023</div>
+          <p>Awarded for graduating with a CGPA above 3.75 considering the results of the entire program at MIST.</p>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon"><i class="fas fa-medal"></i></div>
+        <div>
+          <h3>University Merit Scholarship</h3>
+          <div class="award-date">2021 - 2023</div>
+          <p>Awarded for achieving a top-three class position in a semester.</p>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon"><i class="fas fa-certificate"></i></div>
+        <div>
+          <h3>Top-Performing Trainee</h3>
+          <div class="award-date">February 2023</div>
+          <p>Recognized for exceptional performance during the Industrial Attachment Program at British American Tobacco Bangladesh.</p>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon"><i class="fas fa-users"></i></div>
+        <div>
+          <h3>Director of Program</h3>
+          <div class="award-date">2023 - 2024</div>
+          <p>Led the IEOM MIST Student Chapter, organizing workshops on Supply Chain Management and MATLAB.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CV DOWNLOAD
+     ============================================================ -->
+<section class="section" id="cv">
+  <div class="section-inner fade-in">
+    <div class="cv-banner">
+      <h3>Curriculum Vitae</h3>
+      <p>For a complete overview of my academic background, research, and experience.</p>
+      <a href="#" class="btn btn-primary" onclick="alert('Replace this link with the URL to your uploaded CV PDF.'); return false;"><i class="fas fa-download"></i> Download CV (PDF)</a>
+      <!-- To enable: replace href="#" with href="your-cv-filename.pdf" and remove the onclick -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section section-alt" id="contact">
+  <div class="section-inner fade-in">
+    <div class="section-header">
+      <div class="section-label">Reach Out</div>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-text">
+        <h3>Let's connect</h3>
+        <p>I am open to PhD opportunities, research collaborations, and academic discussions. If my work interests you or you see a potential fit, I would be glad to hear from you.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">shoaib@ipe.mist.ac.bd</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">(880) 1734355994</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <div class="contact-item-label">Affiliation</div>
+            <div class="contact-item-value">Dept. of IPE, MIST, Dhaka, Bangladesh</div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/md-shoaib-mahmud/" class="social-link" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://scholar.google.com/" class="social-link" target="_blank" rel="noopener" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+          <!-- Add your real Google Scholar, ResearchGate, ORCID links here -->
+          <a href="#" class="social-link" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+          <a href="#" class="social-link" title="ORCID"><i class="fab fa-orcid"></i></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form onsubmit="alert('To make this form functional, connect it to Formspree, Netlify Forms, or your own backend.'); return false;">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="What is this regarding?">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Your message..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <p>&copy; 2026 Md Shoaib Mahmud. All rights reserved.</p>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile toggle
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('open');
+});
+
+// Close mobile menu on link click
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => links.classList.remove('open'));
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
